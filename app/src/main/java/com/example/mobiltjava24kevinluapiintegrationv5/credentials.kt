@@ -29,6 +29,7 @@ class credentials : Fragment() {
     private var param1: String? = null
     private var param2: String? = null
 
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         arguments?.let {
@@ -52,8 +53,10 @@ class credentials : Fragment() {
         val lastName = view.findViewById<EditText>(R.id.editTextText3)
 
         val db = Firebase.firestore
+        val user = FirebaseAuth.getInstance().currentUser
+        val uid = user?.uid
 
-        loadFromDB(db,firstName, lastName)
+        loadFromDB(db,firstName, lastName, uid)
 
 
         saveBtn.setOnClickListener {
@@ -65,7 +68,7 @@ class credentials : Fragment() {
                 "First name" to strFirstName,
                 "Last name" to strLastName,
             )
-            db.collection("weatherUsers").document("1234")
+            db.collection("weatherUsers").document(uid!!)
                 .set(userData)
                 .addOnSuccessListener {
                     Toast.makeText(requireContext(), "User data saved", Toast.LENGTH_SHORT).show()
@@ -79,8 +82,11 @@ class credentials : Fragment() {
 
     }
 
-    private fun loadFromDB(db: FirebaseFirestore, firstName: EditText,lastName: EditText) {
-        db.collection("weatherUsers").document("1234")
+    private fun loadFromDB(
+        db: FirebaseFirestore, firstName: EditText,
+        lastName: EditText, uid: String?
+    ) {
+        db.collection("weatherUsers").document(uid!!)
             .get()
             .addOnSuccessListener { document ->
                 if (document.exists()) {
