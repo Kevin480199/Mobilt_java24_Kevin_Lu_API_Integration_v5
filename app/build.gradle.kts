@@ -39,6 +39,7 @@ android {
 dependencies {
     implementation("androidx.core:core:1.12.0") // for NotificationCompat
     implementation("com.android.volley:volley:1.2.1")
+    implementation("com.google.android.material:material:1.12.0")
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)

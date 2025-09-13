@@ -9,6 +9,7 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.Switch
 import androidx.navigation.fragment.findNavController
+import com.google.android.material.switchmaterial.SwitchMaterial
 
 // TODO: Rename parameter arguments, choose names that match
 // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
@@ -40,10 +41,10 @@ class settings : Fragment() {
         // Inflate the layout for this fragment
         val view = inflater.inflate(R.layout.fragment_settings, container, false)
 
-        val switch1 = view.findViewById<Switch>(R.id.switch1)
-        val switch2 = view.findViewById<Switch>(R.id.switch2)
-        val switch3 = view.findViewById<Switch>(R.id.switch3)
-        val switch4 = view.findViewById<Switch>(R.id.switch4)
+        val switch1 = view.findViewById<SwitchMaterial>(R.id.switch1)
+        val switch2 = view.findViewById<SwitchMaterial>(R.id.switch2)
+        val switch3 = view.findViewById<SwitchMaterial>(R.id.switch3)
+        val switch4 = view.findViewById<SwitchMaterial>(R.id.switch4)
 
         val sharedPrefs = requireContext().getSharedPreferences("weather_settings", Context.MODE_PRIVATE)
 

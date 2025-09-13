@@ -10,6 +10,8 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
 import androidx.navigation.fragment.findNavController
+import com.google.android.material.textfield.TextInputEditText
+import com.google.android.material.textfield.TextInputLayout
 import com.google.firebase.auth.FirebaseAuth
 
 
@@ -46,9 +48,9 @@ class Login : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        val emailInput = view.findViewById<EditText>(R.id.editTextText)
-        val passwordInput = view.findViewById<EditText>(R.id.editTextTextPassword)
-        val login = view.findViewById<Button>(R.id.button)
+        val emailInput = view.findViewById<TextInputEditText>(R.id.editTextEmail)
+        val passwordInput = view.findViewById<TextInputEditText>(R.id.editTextPassword)
+        val login = view.findViewById<Button>(R.id.buttonLogin)
 
         login.setOnClickListener {
             val auth = FirebaseAuth.getInstance()
